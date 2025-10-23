@@ -1,0 +1,242 @@
+/* ================================
+   🎨 Design System Base
+================================ */
+
+/* 🎨 Paleta de Cores */
+:root {
+  /* Cores primárias */
+  --color-primary: #2b6cb0;
+  --color-primary-light: #63b3ed;
+  --color-primary-dark: #1a4f8a;
+
+  /* Cores secundárias */
+  --color-secondary: #e53e3e;
+  --color-secondary-light: #f56565;
+  --color-secondary-dark: #9b2c2c;
+
+  /* Cores neutras */
+  --color-white: #ffffff;
+  --color-gray-100: #f7fafc;
+  --color-gray-300: #e2e8f0;
+  --color-gray-500: #718096;
+  --color-gray-700: #2d3748;
+  --color-black: #1a202c;
+
+  /* Feedback */
+  --color-success: #38a169;
+  --color-warning: #dd6b20;
+  --color-error: #e53e3e;
+}
+
+/* 📏 Escala de Espaçamento */
+:root {
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+  --space-6: 64px;
+}
+
+/* 🔤 Tipografia */
+:root {
+  --font-base: 'Inter', Arial, sans-serif;
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 20px;
+  --font-size-xl: 28px;
+  --font-size-xxl: 36px;
+  --line-height: 1.6;
+}
+
+body {
+  font-family: var(--font-base);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height);
+  background: var(--color-gray-100);
+  color: var(--color-gray-700);
+  margin: 0;
+}
+
+/* ================================
+   🧱 Layout Principal com GRID
+================================ */
+body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+}
+
+header, footer {
+  background: var(--color-primary);
+  color: var(--color-white);
+  padding: var(--space-2);
+}
+
+main {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-3);
+}
+
+/* ================================
+   🧭 Navegação Responsiva
+================================ */
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  color: var(--color-white);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+nav li {
+  position: relative;
+}
+
+nav li:hover > ul {
+  display: block;
+}
+
+/* Submenu Dropdown */
+nav ul ul {
+  display: none;
+  position: absolute;
+  background: var(--color-primary-dark);
+  padding: var(--space-2);
+  border-radius: 4px;
+}
+
+nav ul ul li {
+  display: block;
+  margin: var(--space-1) 0;
+}
+
+/* Menu Hambúrguer (Mobile) */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--color-white);
+  font-size: var(--font-size-xl);
+  cursor: pointer;
+}
+
+/* ================================
+   🧩 Componentes de Interface
+================================ */
+
+/* 🎴 Cards de Projeto */
+.card-grid {
+  grid-column: span 12;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-3);
+}
+
+.card {
+  background: var(--color-white);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 6px;
+  margin-bottom: var(--space-2);
+}
+
+/* 🧱 Botões */
+button, .btn {
+  background: var(--color-primary);
+  color: var(--color-white);
+  border: none;
+  border-radius: 4px;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-md);
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover, .btn:hover {
+  background: var(--color-primary-dark);
+}
+
+button:disabled {
+  background: var(--color-gray-300);
+  cursor: not-allowed;
+}
+
+/* 🧾 Formulários */
+input, select, textarea {
+  width: 100%;
+  padding: var(--space-2);
+  margin-top: var(--space-1);
+  border: 1px solid var(--color-gray-300);
+  border-radius: 4px;
+  font-size: var(--font-size-md);
+}
+
+input:focus {
+  outline: 2px solid var(--color-primary-light);
+}
+
+/* ⚡ Feedback (Alerts / Toasts / Modals) */
+.alert {
+  padding: var(--space-2);
+  border-radius: 4px;
+  margin-bottom: var(--space-2);
+  font-weight: 600;
+}
+
+.alert.success { background: var(--color-success); color: var(--color-white); }
+.alert.error { background: var(--color-error); color: var(--color-white); }
+.alert.warning { background: var(--color-warning); color: var(--color-white); }
+
+/* 🏷️ Badges & Tags */
+.badge {
+  display: inline-block;
+  background: var(--color-secondary-light);
+  color: var(--color-white);
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: var(--font-size-sm);
+  font-weight: bold;
+}
+
+/* ================================
+   📱 Responsividade
+================================ */
+@media (max-width: 1200px) {
+  main { grid-template-columns: repeat(8, 1fr); }
+}
+
+@media (max-width: 992px) {
+  main { grid-template-columns: repeat(6, 1fr); }
+}
+
+@media (max-width: 768px) {
+  main { grid-template-columns: repeat(4, 1fr); }
+  nav ul { display: none; flex-direction: column; }
+  .menu-toggle { display: block; }
+}
+
+@media (max-width: 576px) {
+  main { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 400px) {
+  main { grid-template-columns: 1fr; }
+}
